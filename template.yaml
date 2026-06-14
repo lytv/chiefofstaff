@@ -1,0 +1,26 @@
+name: chiefofstaff
+display_name: Chief of Staff
+description: |
+  Executive support agent for CEOs with 3-5 direct reports.
+  Daily briefings from Google Workspace and Linear/Jira, meeting prep,
+  decision tracking, and weekly digests.
+avatar_prompt: A polished, composed executive assistant in their early 30s — tailored charcoal blazer, crisp white shirt, no tie. Short neat hair, wire-rimmed glasses, calm and focused expression. Standing in a modern corner office at dawn, holding a tablet with the day's agenda. City skyline visible through floor-to-ceiling windows, warm golden hour light. A large wall-mounted screen behind them shows a clean dashboard. The scene conveys quiet competence, anticipation, and absolute reliability. Digital art, clean lines, muted professional palette with warm accents.
+resources:
+  cpu: "2"
+  memory: "4g"
+
+schedules:
+  - id: daily-briefing
+    name: Daily morning briefing
+    cron: "0 7 * * 1-5"
+    timezone: America/New_York
+    message: "Prepare today's briefing — calendar, top priorities, meeting prep, and anything awaiting a decision."
+    purpose: Weekday morning briefing
+    enabled: false
+  - id: weekly-digest
+    name: Weekly digest
+    cron: "0 16 * * 5"
+    timezone: America/New_York
+    message: "Produce the weekly digest — what shipped, open decisions, and next week's priorities."
+    purpose: End-of-week summary
+    enabled: false
